@@ -7,6 +7,7 @@ cd "$ROOT_DIR"
 APP_NAME="MeetingNotesMac"
 APP_DIR="dist/${APP_NAME}.app"
 BIN_SRC=".build/release/${APP_NAME}"
+ICON_SRC="Sources/MeetingNotesMac/Resources/AppIcon.icns"
 
 swift build -c release
 
@@ -14,6 +15,7 @@ rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 cp "$BIN_SRC" "$APP_DIR/Contents/MacOS/${APP_NAME}"
 chmod +x "$APP_DIR/Contents/MacOS/${APP_NAME}"
+cp "$ICON_SRC" "$APP_DIR/Contents/Resources/AppIcon.icns"
 
 cat > "$APP_DIR/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -30,6 +32,8 @@ cat > "$APP_DIR/Contents/Info.plist" <<'PLIST'
   <string>com.kiran.meetingnotesmac</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
   <key>CFBundleName</key>
   <string>MeetingNotesMac</string>
   <key>CFBundlePackageType</key>

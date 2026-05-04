@@ -10,7 +10,8 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "MeetingNotesMac",
-            path: "Sources/MeetingNotesMac"
+            path: "Sources/MeetingNotesMac",
+            resources: [.process("Resources")]
         )
     ]
 )

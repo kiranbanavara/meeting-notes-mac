@@ -84,3 +84,5 @@ cd /Users/bhargav/Documents/Kiran/Codex/meeting_notes_mac
 Artifacts:
 - App: `/Users/bhargav/Documents/Kiran/Codex/meeting_notes_mac/dist/MeetingNotesMac.app`
 - Zip: `/Users/bhargav/Documents/Kiran/Codex/meeting_notes_mac/dist/MeetingNotesMac.zip`
+
+The bundle includes `Sources/MeetingNotesMac/Resources/AppIcon.icns` as the app icon.
