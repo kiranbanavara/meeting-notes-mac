@@ -54,14 +54,14 @@ struct WhisperTranscriber {
             process.terminationHandler = { proc in
                 let stdout = String(data: outPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
                 let stderr = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-                let merged = (stdout + "\n" + stderr).trimmingCharacters(in: .whitespacesAndNewlines)
 
                 if proc.terminationStatus != 0 {
+                    let merged = (stdout + "\n" + stderr).trimmingCharacters(in: .whitespacesAndNewlines)
                     continuation.resume(throwing: WhisperError.processFailure(merged))
                     return
                 }
 
-                let transcript = Self.sanitizeWhisperOutput(merged)
+                let transcript = Self.sanitizeWhisperOutput(stdout)
                 if transcript.isEmpty {
                     continuation.resume(throwing: WhisperError.emptyOutput)
                 } else {
@@ -82,9 +82,18 @@ struct WhisperTranscriber {
             .split(separator: "\n")
             .map(String.init)
             .filter { line in
-                !line.contains("whisper_") &&
-                !line.hasPrefix("system_info") &&
-                !line.hasPrefix("main:")
+                let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+                return !trimmed.isEmpty &&
+                    !trimmed.contains("whisper_") &&
+                    !trimmed.hasPrefix("system_info") &&
+                    !trimmed.hasPrefix("main:") &&
+                    !trimmed.hasPrefix("load_backend:") &&
+                    !trimmed.hasPrefix("ggml_") &&
+                    !trimmed.hasPrefix("whisper_") &&
+                    !trimmed.hasPrefix("objc[") &&
+                    !trimmed.contains("loaded BLAS backend") &&
+                    !trimmed.contains("loaded MTL backend") &&
+                    !trimmed.contains("loaded CPU backend")
             }
             .joined(separator: "\n")
             .trimmingCharacters(in: .whitespacesAndNewlines)
